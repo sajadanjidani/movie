@@ -33,9 +33,6 @@ export default function Home() {
       {/* Studios */}
       <StudiosSection />
 
-      {/* footer */}
-      <Footer />
-
     </div>
   )
 }
