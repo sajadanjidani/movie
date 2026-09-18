@@ -1,16 +1,21 @@
+// routes
+import routes from "./routers/routes";
+import { useRoutes } from "react-router-dom";
+
 // layout
 import Navbar from "./layout/Navbar/Navbar";
 import Footer from "./layout/Footer/Footer";
 
-// pages
-import Home from "./pages/Home/Home";
 
 
 export default function App () {
+
+  let router = useRoutes(routes)
+
   return(
     <>
       <Navbar/>
-      <Home />
+      {router}
       <Footer />
     </>
   )
