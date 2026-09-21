@@ -18,31 +18,9 @@ export function CategorySliderProvider({ children }) {
 
 
 
-  function toggleCategory(category) {
-
-
-    setSelectedCategories((prev) => {
-
-
-      if(prev.includes(category)) {
-
-        return prev.filter(
-          item => item !== category
-        );
-
-      }
-
-
-      return [
-        ...prev,
-        category
-      ];
-
-    });
-
-  }
-
-
+    const toggleCategory = (category) => {
+        setSelectedCategories([category]);
+    };
 
   return (
 
