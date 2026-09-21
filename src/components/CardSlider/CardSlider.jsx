@@ -63,7 +63,7 @@ export default function CardSlider({
       className="overflow-hidden"
     >
 
-      <div className="flex mt-5 gap-10">
+      <div className="flex mt-5 gap-10 *:min-w-50 *:h-72">
 
         {
           filteredData.map(item => (

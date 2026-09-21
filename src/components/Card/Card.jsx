@@ -7,8 +7,8 @@ export default function Card({id , poster}) {
       to={`/items/${id}`}
       draggable={false}
       className="
-        min-w-50
-        h-72
+        min-full
+        h-full
         rounded-2xl
         bg-cover
         bg-center
