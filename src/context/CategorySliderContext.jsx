@@ -19,8 +19,10 @@ export function CategorySliderProvider({ children }) {
 
 
     const toggleCategory = (category) => {
-        setSelectedCategories([category]);
-    };
+      setSelectedCategories((prev) =>
+        prev.includes(category) ? [] : [category]
+    );
+};
 
   return (
 
