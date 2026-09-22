@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getMovies } from '../../services/imdb/movieService'
+import { getSeries } from '../../services/imdb/seriesService'
 
 import {
   CategorySliderProvider,
@@ -10,6 +11,9 @@ import CategorySlider from '../../components/CategorySlider/CategorySlider'
 
 import Pagination from './components/Pagination/Pagination'
 import MovieGrid from './components/MovieGrid/MovieGrid'
+
+
+import { useLocation } from 'react-router-dom'
 
 
 export default function Movies() {
@@ -23,9 +27,17 @@ export default function Movies() {
 
 
 function MoviesContent() {
+  
+  let listMovies;
+  const pathLoaction = useLocation().pathname
 
-  const listMovies = getMovies();
+  if(pathLoaction === '/Series'){
+    listMovies = getSeries();
+  } else {
+    listMovies = getMovies();
+  }
 
+  
   const {
     selectedCategories
   } = useCategorySlider();
