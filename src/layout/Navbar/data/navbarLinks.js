@@ -25,12 +25,6 @@ export const navbarLinks=[
     
     {
      id:5,
-     label:"Collection",
-     path:"/Collection"
-    },
-    
-    {
-     id:6,
      label:"FAQ",
      path:"/FAQ"
     }
