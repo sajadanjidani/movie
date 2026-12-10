@@ -1,7 +1,6 @@
 import { NavLink } from "react-router-dom";
 
 export default function ListItem({ path, label }) {
-
   return (
 
     <li className="md:text-base sm:text-sm">

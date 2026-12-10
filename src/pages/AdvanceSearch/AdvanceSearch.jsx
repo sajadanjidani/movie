@@ -1,14 +1,58 @@
 import { CategorySliderProvider } from "../../context/CategorySliderContext"
 import CategorySlider from "../../components/CategorySlider/CategorySlider"
+import { useState } from "react"
+
+import { getMovies } from "../../services/imdb/movieService"
+import { getSeries } from "../../services/imdb/seriesService"
+
+// icons
+import { IoIosArrowDown } from "react-icons/io";
+
 
 export default function AdvanceSearch() {
+
+    const [year , setYear] = useState('')
+    const [isActive , setIsActive] = useState(false)
+    const [type , setType] = useState('select option')
+    const [actor , setActor] = useState('')
+    const [search , setSearch] = useState('')
+
+    const yearHandler = e => {
+        setYear(e.value)
+    }
+    const activeHandler = () => {
+        setIsActive(prevStatus => !prevStatus)
+    }
+    const typeHandler = e => {
+        setType(e.target.innerHTML)
+        setIsActive(false)
+    }
+    const actorHandler = e => {
+        setActor(e.value)
+    }
+    const searchHandler = e => {
+        console.log(e)
+        setSearch(e.value)
+    }
+    
+    const submitHandler = e => {
+        e.preventDefault()
+        if(type === 'Movie'){
+            console.log(getMovies().find(item => (item.title === search)))
+            console.log(search)
+        }else {
+            console.log(getSeries().find(item => (item.title === search)))
+            console.log(search)
+        }
+    }
+
   return (
     <CategorySliderProvider>
         <div>
             <div className="h-28"></div>
             <div className="flex justify-center items-end h-120 relative">
                 <div className="flex justify-center py-3 w-60 h-27 bg-[#0F3187] rounded-4xl absolute left-25 top-8 -z-50">
-                    <h2 className="text-lg">Advance Search</h2>
+                    <h2 className="text-lg text-white">Advance Search</h2>
                 </div>
                 <div className="w-9/10 h-100 bg-[#EBFAFF] dark:bg-[#030A1B] border-2 border-[#0F3187] rounded-3xl overflow-hidden">
                     <div className="flex h-7/10 ">
@@ -157,28 +201,45 @@ export default function AdvanceSearch() {
                                 </defs>
                             </svg>
                         </div>
-                        <div className="h-full flex-6">
+                        <form onSubmit={e => submitHandler(e)} className="h-full flex-6">
                             <div className="h-6/10 grid grid-cols-3 grid-rows-1">
                                 <div className="flex gap-3 items-center justify-center">
                                     <label>Year</label>
-                                    <input type="text" placeholder="2023" className="w-50 h-9 px-4 border border-[#0F3187] rounded-2xl"/>
+                                    <input type="text" value={year} onChange={e => yearHandler(e)} placeholder="2023" className="w-50 h-9 px-4 border border-[#0F3187] rounded-2xl"/>
                                 </div>
 
-                                <div className="flex gap-3 items-center justify-center">
-                                    <label>Country</label>
-                                    <input type="text" placeholder="Germany" className="w-50 h-9 px-4 border border-[#0F3187] rounded-2xl"/>
+                                <div className="flex gap-1 items-center justify-center relative">
+                                    <label>Type *</label>
+
+                                    <div onClick={activeHandler} className="flex items-center w-50 h-9 px-4 border border-[#0F3187] rounded-2xl">
+                                        <span className="flex w-full justify-between items-center hover:cursor-pointer">{type}
+                                            <IoIosArrowDown className={`transition-transform duration-300 ease-in-out ${isActive ? "rotate-180" : "rotate-0"} `}/>
+                                        </span>
+                                    </div>
+                                    
+                                    {isActive ? (
+                                        <ul className="absolute grid gap-1 -bottom-2 ml-12 animate-[dropdown_300ms_ease-out]">
+                                            <li onClick={e => typeHandler(e)} className="flex justify-center items-center w-50 h-8 border border-[#0F3187] hover:bg-[#0F3187] hover:cursor-pointer hover:text-white dark:hover:text-black rounded-2xl">
+                                                Movie
+                                            </li>
+
+                                            <li onClick={e => typeHandler(e)} className="flex justify-center items-center w-50 h-8 border border-[#0F3187] hover:bg-[#0F3187] hover:cursor-pointer hover:text-white dark:hover:text-black rounded-2xl">
+                                                Series
+                                            </li>
+                                        </ul>
+                                    ) : ''}
                                 </div>
 
                                 <div className="flex gap-3 items-center justify-center">
                                     <label>Actor</label>
-                                    <input type="text" placeholder="Tom Hardy" className="w-50 h-9 px-4 border border-[#0F3187] rounded-2xl"/>
+                                    <input type="text" value={actor} onChange={e => actorHandler(e)} placeholder="Tom Hardy" className="w-50 h-9 px-4 border border-[#0F3187] rounded-2xl"/>                                    
                                 </div>
                             </div>
                             <div className="h-3/10 flex justify-center items-center gap-10">
-                                <input type="type" placeholder="Search" className="w-4/10 h-12 px-4 border border-[#0F3187] rounded-2xl"/>
+                                <input type="type" value={search} onChange={e => searchHandler(e)} placeholder="Search" className="w-4/10 h-12 px-4 border border-[#0F3187] rounded-2xl"/>
                                 <input type="submit" value='Search' className="w-30 h-10 bg-[#0F3187] rounded-lg text-white hover:bg-[#0F3187]/85 hover:cursor-pointer"/>
                             </div> 
-                        </div>
+                        </form>
                     </div>
                     <div className="flex justify-center items-center w-9/10 h-3/10 mx-auto">
                         <CategorySlider />

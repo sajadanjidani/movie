@@ -7,24 +7,18 @@ export const navbarLinks=[
     
     {
      id:2,
-     label:"Pricing",
-     path:"/Pricing"
-    },
-    
-    {
-     id:3,
      label:"Movies",
      path:"/Movies"
     },
     
     {
-     id:4,
+     id:3,
      label:"Series",
      path:"/Series"
     },
     
     {
-     id:5,
+     id:4,
      label:"FAQ",
      path:"/FAQ"
     }
