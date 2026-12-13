@@ -10,7 +10,7 @@ const routes = [
     {path : '/Series', element : <Movies/>},
     {path : '/FAQ', element : <FAQ/>},
     {path : '/AdvanceSearch', element : <AdvanceSearch/>},
-    {path : '/movie:id', element : <MovieDetails/>},
+    {path : '/movie/:id', element : <MovieDetails/>},
 ]
 
 export default routes
