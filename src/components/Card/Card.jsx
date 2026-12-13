@@ -4,7 +4,7 @@ import CardButton from "./CardButton";
 export default function Card({id , poster}) {
   return (
     <Link
-      to={`/items/${id}`}
+      to={`/movie/${id}`}
       draggable={false}
       className="
         min-full
