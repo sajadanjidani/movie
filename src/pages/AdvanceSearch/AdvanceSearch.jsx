@@ -1,24 +1,33 @@
 import { CategorySliderProvider } from "../../context/CategorySliderContext"
 import CategorySlider from "../../components/CategorySlider/CategorySlider"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { useNavigate } from "react-router-dom"
 
 import { getMovies } from "../../services/imdb/movieService"
 import { getSeries } from "../../services/imdb/seriesService"
+
+import Swal from 'sweetalert2'
 
 // icons
 import { IoIosArrowDown } from "react-icons/io";
 
 
 export default function AdvanceSearch() {
-
-    const [year , setYear] = useState('')
+    
+    const [startYear , setStartYear] = useState('')
     const [isActive , setIsActive] = useState(false)
     const [type , setType] = useState('select option')
     const [actor , setActor] = useState('')
-    const [search , setSearch] = useState('')
+    const [originalTitle , setOriginalTitle] = useState('')
+    
+    const [isSearched, setIsSearched] = useState(false);
+    const [searchResults, setSearchResults] = useState([]);
 
-    const yearHandler = e => {
-        setYear(e.value)
+    const navigate = useNavigate()
+    
+    // handler inputs
+    const startYearHandler = e => {
+        setStartYear(e.target.value)
     }
     const activeHandler = () => {
         setIsActive(prevStatus => !prevStatus)
@@ -28,23 +37,87 @@ export default function AdvanceSearch() {
         setIsActive(false)
     }
     const actorHandler = e => {
-        setActor(e.value)
+        setActor(e.target.value)
     }
-    const searchHandler = e => {
-        console.log(e)
-        setSearch(e.value)
+    const originalTitleHandler = e => {
+        setOriginalTitle(e.target.value)
     }
-    
+
+    // alert
+    const alertFunc = alertTitle => {
+        Swal.mixin({
+            toast: true,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+                toast.onmouseenter = Swal.stopTimer;
+                toast.onmouseleave = Swal.resumeTimer;
+            }
+        }).fire({
+            icon: "error",
+            title: alertTitle
+        });        
+    } 
+
     const submitHandler = e => {
         e.preventDefault()
-        if(type === 'Movie'){
-            console.log(getMovies().find(item => (item.title === search)))
-            console.log(search)
-        }else {
-            console.log(getSeries().find(item => (item.title === search)))
-            console.log(search)
+
+        if(originalTitle){
+            if(startYear){
+                if(type == 'Movie'){
+                    const movies = getMovies()
+                    const result = movies.filter((movie) => { 
+                        return (
+                            movie.type === type.toLowerCase() &&
+                            movie.originalTitle.toLowerCase().includes(originalTitle.toLowerCase()) &&
+                            movie.startYear === Number(startYear) &&
+                            movie.actors?.some((item) =>
+                                item.name.toLowerCase().includes(actor.toLowerCase())
+                            )
+                        );
+                    });
+                    setSearchResults(result)
+                    setIsSearched(true);
+                }
+                else if(type == 'Series'){
+                    const series = getSeries()
+                    const result = series.filter((serie) => { 
+                        return (
+                            serie.type === type.toLowerCase() &&
+                            serie.originalTitle.toLowerCase().includes(originalTitle.toLowerCase()) &&
+                            serie.startYear === Number(startYear) &&
+                            serie.actors?.some((item) =>
+                                item.name.toLowerCase().includes(actor.toLowerCase())
+                            )
+                        );
+                    });
+                    setSearchResults(result)
+                    setIsSearched(true);
+                }else{
+                    alertFunc(`Please select a content type (Movie or Series).`)
+                }
+            }else{
+                alertFunc(`Please enter the release year.`)
+            }
+        }else{
+            alertFunc(`Please enter a movie title.`)
         }
     }
+
+    useEffect(() => {
+    if (!isSearched) return;
+
+    if (searchResults.length > 0) {
+        const resultId = searchResults[0].id;
+        navigate(`/items/${resultId}`);
+    } else {
+        alertFunc(`Oops! We couldn't find the movie you're looking for.`)
+    }
+    setIsSearched(false);
+
+    }, [searchResults, isSearched]);
 
   return (
     <CategorySliderProvider>
@@ -204,8 +277,8 @@ export default function AdvanceSearch() {
                         <form onSubmit={e => submitHandler(e)} className="h-full flex-6">
                             <div className="h-6/10 grid grid-cols-3 grid-rows-1">
                                 <div className="flex gap-3 items-center justify-center">
-                                    <label>Year</label>
-                                    <input type="text" value={year} onChange={e => yearHandler(e)} placeholder="2023" className="w-50 h-9 px-4 border border-[#0F3187] rounded-2xl"/>
+                                    <label>Year *</label>
+                                    <input type="text" value={startYear} onChange={e => startYearHandler(e)} placeholder="2023" className="w-50 h-9 px-4 border border-[#0F3187] rounded-2xl"/>
                                 </div>
 
                                 <div className="flex gap-1 items-center justify-center relative">
@@ -236,7 +309,7 @@ export default function AdvanceSearch() {
                                 </div>
                             </div>
                             <div className="h-3/10 flex justify-center items-center gap-10">
-                                <input type="type" value={search} onChange={e => searchHandler(e)} placeholder="Search" className="w-4/10 h-12 px-4 border border-[#0F3187] rounded-2xl"/>
+                                <input type="type" value={originalTitle} onChange={e => originalTitleHandler(e)} placeholder="Search" className="w-4/10 h-12 px-4 border border-[#0F3187] rounded-2xl"/>
                                 <input type="submit" value='Search' className="w-30 h-10 bg-[#0F3187] rounded-lg text-white hover:bg-[#0F3187]/85 hover:cursor-pointer"/>
                             </div> 
                         </form>
