@@ -2,9 +2,13 @@ import Swal from "sweetalert2";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 
+import { useAuth } from "../../context/AuthContext";
+
 import registerSchema from "../../validations/registerSchema";
 
 export default function Register() {
+
+    const { register: registerUser } = useAuth();
 
     const {
         register,
@@ -34,12 +38,19 @@ export default function Register() {
 
     // Submit
     const submitHandler = (data) => {
-        console.log(data);
+        try {
+            const { confirmPassword, ...userData } = data;
 
-        alertFunc(
-            "All fields are valid!",
-            "success"
-        );
+            registerUser(userData);
+
+            alertFunc(
+                "Your account has been created successfully! Welcome aboard. 🎉",
+                "success"
+            );
+
+        } catch (error) {
+            alertFunc(error.message);
+        }
     };
 
     return (

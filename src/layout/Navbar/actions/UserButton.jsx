@@ -32,7 +32,7 @@ export default function UserButton(){
                     <button onClick={logout}>Logout</button>
                 </>
             ) : (
-                <Link to={'/register'}>
+                <Link to={'/regester'}>
                     <FaUser className="hover:cursor-pointer md:size-6 sm:size-5 size-6"/>
                 </Link>
             )}
