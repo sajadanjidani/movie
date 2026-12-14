@@ -5,6 +5,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useAuth } from "../../context/AuthContext";
 
 import registerSchema from "../../validations/registerSchema";
+import { Link } from "react-router-dom";
 
 export default function Register() {
 
@@ -120,10 +121,12 @@ export default function Register() {
                     </div>
 
                     {/* Submit */}
-                    <button className="w-8/10 min-h-12 rounded-2xl border border-white" type="submit">
+                    <button className="w-9/12 min-h-12 rounded-2xl border border-white" type="submit">
                         Register
                     </button>
 
+                    <p>Already have an account ? <Link to={'/login'}>Log in</Link></p>
+                    
                 </form>
 
             </div>
