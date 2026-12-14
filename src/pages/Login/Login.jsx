@@ -47,6 +47,10 @@ export default function Login() {
                 "success"
             );
 
+            setTimeout(() => (
+                location.href = '/'
+            ) , 3000)
+
         } catch (error) {
             if (error.message === "User not found") {
                 alertFunc("No account found with this email address.");
@@ -101,7 +105,7 @@ export default function Login() {
                         Login
                     </button>
 
-                    <p>Don't have an account yet ? <Link to={'/regester'}>Sign up</Link></p>
+                    <p>Don't have an account yet ? <Link to={'/register'}>Sign up</Link></p>
                     
                 </form>
 

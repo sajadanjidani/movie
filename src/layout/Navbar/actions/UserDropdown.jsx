@@ -1,8 +1,8 @@
 import { userMenuItems } from "../data/userMenuItems";
 
 
-export default function UserDropdown({user}) {
-
+export default function UserDropdown({user , logout}) {
+    console.log(user)
 
     return (
 
@@ -13,11 +13,11 @@ export default function UserDropdown({user}) {
             <div className="grid border-b border-gray-200 dark:border-gray-800">
             
                 <span>
-                    {user.name}
+                    {user.username}
                 </span>
 
                 <span className="text-right">
-                    {user.phone}
+                    {user.email}
                 </span>
 
             </div>
@@ -37,7 +37,7 @@ export default function UserDropdown({user}) {
 
             </ul>
 
-            <button className="block mx-auto bg-red-300 w-9/10 h-9 rounded-2xl mt-2 text-red-800 hover:cursor-pointer">
+            <button onClick={logout} className="block mx-auto bg-red-300 w-9/10 h-9 rounded-2xl mt-2 text-red-800 hover:cursor-pointer">
             Logout
             </button>
 

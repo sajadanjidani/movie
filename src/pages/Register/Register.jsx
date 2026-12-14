@@ -49,6 +49,10 @@ export default function Register() {
                 "success"
             );
 
+            setTimeout(() => (
+                location.href = '/'
+            ) , 3000)
+
         } catch (error) {
             alertFunc(error.message);
         }
