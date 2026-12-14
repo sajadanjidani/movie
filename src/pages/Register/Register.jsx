@@ -55,7 +55,7 @@ export default function Register() {
     };
 
     return (
-        <div className="w-full h-dvh bg-linear-30 bg-blue-300 from-5% to-blue-800 pt-30">
+        <div className="w-full h-dvh bg-linear-30 bg-blue-300 dark:bg-blue-950 from-5% to-blue-800 pt-30">
 
             <div className="w-8/10 h-9/10 rounded-4xl bg-white/20 dark:bg-[#1A1919]/30 m-auto">
 

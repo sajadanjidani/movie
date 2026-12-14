@@ -3,7 +3,8 @@ import Movies from "../pages/Movies/Movies"
 import FAQ from "../pages/FAQ/FAQ"
 import AdvanceSearch from "../pages/AdvanceSearch/AdvanceSearch"
 import MovieDetails from "../pages/MovieDetails/MovieDetails"
-import Regester from "../pages/Regester/Regester"
+import Register from "../pages/Register/Register"
+import Login from "../pages/Login/Login"
 
 const routes = [
     {path : '/', element : <Home/>},
@@ -12,7 +13,8 @@ const routes = [
     {path : '/FAQ', element : <FAQ/>},
     {path : '/AdvanceSearch', element : <AdvanceSearch/>},
     {path : '/movie/:id', element : <MovieDetails/>},
-    {path : '/regester', element : <Regester/>},
+    {path : '/register', element : <Register/>},
+    {path : '/login', element : <Login/>},
 ]
 
 export default routes
