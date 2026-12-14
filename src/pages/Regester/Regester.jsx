@@ -1,29 +1,21 @@
-import { useState } from "react"
-import Swal from 'sweetalert2'
+import Swal from "sweetalert2";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
 
+import registerSchema from "../../validations/registerSchema";
 
-export default function Regester () {
-    
-    const [userName , setUserName] = useState('')
-    const [userEmail , setUserEmail] = useState('')
-    const [userPassword , setUserPassword] = useState('') 
-    const [confrimPassword , setConfrimPassword] = useState('')
+export default function Register() {
 
-    const userNameHandler = e => {
-        setUserName(e.target.value)
-    }
-    const userEmailHandler = e => {
-        setUserEmail(e.target.value)
-    }
-    const userPasswordHandler = e => {
-        setUserPassword(e.target.value)
-    }
-    const confrimPasswordHandler = e => {
-        setConfrimPassword(e.target.value)
-    }
+    const {
+        register,
+        handleSubmit,
+        formState: { errors }
+    } = useForm({
+        resolver: yupResolver(registerSchema)
+    });
 
-    // alert
-    const alertFunc = (alertTitle, icon = 'error') => {
+    // Alert
+    const alertFunc = (alertTitle, icon = "error") => {
         Swal.mixin({
             toast: true,
             position: "top-end",
@@ -35,48 +27,96 @@ export default function Regester () {
                 toast.onmouseleave = Swal.resumeTimer;
             }
         }).fire({
-            icon: icon,
+            icon,
             title: alertTitle
-        });        
-    } 
+        });
+    };
 
-    const submitHandler = e => {
-        e.preventDefault()
-        if(userName){
-            if(userEmail){
-                if(userPassword){
-                    if(confrimPassword){
-                        if(userPassword === confrimPassword){
-                            alertFunc(`Your account has been created successfully! Welcome aboard. 🎉`,'success')
-                        }else{
-                            alertFunc(`Passwords do not match.`)
-                        }
-                    }else{
-                        alertFunc(`Please confirm your password.`)
-                    }
-                }else{
-                    alertFunc(`Please enter your password.`)
-                }
-            }else{
-                alertFunc(`Please enter your email address.`)
-            }
-        }else{
-            alertFunc(`Please enter your username.`)
-        }
-        console.log('submit')
-    }
+    // Submit
+    const submitHandler = (data) => {
+        console.log(data);
 
-    return(
-        <div className="w-full h-dvh bg-linear-30 bg-blue-300 from-5% to-blue-800 pt-30 ">
+        alertFunc(
+            "All fields are valid!",
+            "success"
+        );
+    };
+
+    return (
+        <div className="w-full h-dvh bg-linear-30 bg-blue-300 from-5% to-blue-800 pt-30">
+
             <div className="w-8/10 h-9/10 rounded-4xl bg-white/20 dark:bg-[#1A1919]/30 m-auto">
-                <form className="grid w-8/10 h-full gap-5 m-auto py-14 *:px-5 *:mx-auto">
-                    <input className="w-8/10 rounded-2xl border border-white" value={userName} onChange={e => userNameHandler(e)} type="text" placeholder="username"/>
-                    <input className="w-8/10 rounded-2xl border border-white" value={userEmail} onChange={e => userEmailHandler(e)} type="email" placeholder="email"/>
-                    <input className="w-8/10 rounded-2xl border border-white" value={userPassword} onChange={e => userPasswordHandler(e)} type="password" placeholder="password"/>
-                    <input className="w-8/10 rounded-2xl border border-white" value={confrimPassword} onChange={e => confrimPasswordHandler(e)} type="password" placeholder="confirm password"/>
-                    <input className="w-8/10 rounded-2xl border border-white" value='submit' type="submit" onClick={e => submitHandler(e)}/>
+
+                <form
+                    onSubmit={handleSubmit(submitHandler)}
+                    className="grid w-8/10 h-full gap-5 m-auto py-8 *:px-5 *:mx-auto"
+                >
+
+                    {/* Username */}
+                    <div className="w-8/10">
+                        <input
+                            {...register("username")}
+                            className="w-full min-h-12 px-4 rounded-2xl border border-white"
+                            type="text"
+                            placeholder="username"
+                        />
+
+                        <p className="text-red-500 text-sm mt-1">
+                            {errors.username?.message}
+                        </p>
+                    </div>
+
+                    {/* Email */}
+                    <div className="w-8/10">
+                        <input
+                            {...register("email")}
+                            className="w-full min-h-12 px-4 rounded-2xl border border-white"
+                            type="email"
+                            placeholder="email"
+                        />
+
+                        <p className="text-red-500 text-sm mt-1">
+                            {errors.email?.message}
+                        </p>
+                    </div>
+
+                    {/* Password */}
+                    <div className="w-8/10">
+                        <input
+                            {...register("password")}
+                            className="w-full min-h-12 px-4 rounded-2xl border border-white"
+                            type="password"
+                            placeholder="password"
+                        />
+
+                        <p className="text-red-500 text-sm mt-1">
+                            {errors.password?.message}
+                        </p>
+                    </div>
+
+                    {/* Confirm Password */}
+                    <div className="w-8/10">
+                        <input
+                            {...register("confirmPassword")}
+                            className="w-full min-h-12 px-4 rounded-2xl border border-white"
+                            type="password"
+                            placeholder="confirm password"
+                        />
+
+                        <p className="text-red-500 text-sm mt-1">
+                            {errors.confirmPassword?.message}
+                        </p>
+                    </div>
+
+                    {/* Submit */}
+                    <button className="w-8/10 min-h-12 rounded-2xl border border-white" type="submit">
+                        Register
+                    </button>
+
                 </form>
+
             </div>
+
         </div>
-    )
+    );
 }
