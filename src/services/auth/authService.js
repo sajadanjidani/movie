@@ -49,3 +49,8 @@ export function loginUser(email, password) {
 export function logoutUser() {
     storage.remove(CURRENT_USER_KEY);
 }
+
+// Get current user
+export function getCurrentUser() {
+    return storage.get(CURRENT_USER_KEY);
+}
