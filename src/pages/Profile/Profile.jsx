@@ -1,8 +1,12 @@
+import { Link, useLocation } from "react-router-dom";
 import { CategorySliderProvider } from "../../context/CategorySliderContext"
 
 import ProfileHome from "./components/ProfileHome";
+import ProfileFavorites from "./components/ProfileFavorites";
 
 export default function Profile() {
+
+    const { pathname } = useLocation()
 
     return(
         <CategorySliderProvider>
@@ -11,16 +15,22 @@ export default function Profile() {
                     {/* menu */}
                     <div className="min-w-1/4 bg-white dark:bg-[#040e25] p-4">
                         <ul className="*:block *:hover:bg-gray-100 dark:*:hover:bg-gray-950 *:last:hover:bg-red-200 dark:*:last:hover:bg-red-950 *:rounded-lg *:p-2 *:hover:cursor-pointer">
-                            <li>Home</li>
-                            <li>Edit Profile</li>
-                            <li>Favorite</li>
-                            <li>Ticket</li>
+                            <Link to={'/profile'}><li>Home</li></Link>
+                            <Link><li>Edit Profile</li></Link>
+                            <Link to={'/profile/favorite'}><li>Favorite</li></Link>
+                            <Link><li>Ticket</li></Link>
                             <li className="text-red-700">Logout</li>
                         </ul>
                     </div>
                     {/* page */}
                     <div className="w-full px-10">
-                        <ProfileHome/>
+                        {pathname === '/profile' && (
+                            <ProfileHome/>
+                        )}
+                        {pathname === '/profile/favorite' && (
+                            <ProfileFavorites/>
+                        )}
+
                     </div>
                 </div>
             </div>

@@ -1,4 +1,3 @@
-import { useState , useEffect } from "react";
 import CardSlider from "../../../components/CardSlider/CardSlider";
 import { CategorySliderProvider } from "../../../context/CategorySliderContext";
 
