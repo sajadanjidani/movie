@@ -18,6 +18,7 @@ const routes = [
     {path : '/login', element : <Login/>},
     {path : '/profile', element : <Profile/>},
     {path : '/profile/:path', element : <Profile/>},
+    {path : '/*', element : <p>404 page</p>},
 ]
 
 export default routes
