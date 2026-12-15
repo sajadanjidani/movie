@@ -13,7 +13,7 @@ export default function UserDropdown({user , logout}) {
     return (
 
         <div
-            className="hidden lg:block absolute w-45 -left-18 -bottom-65 rounded-xl bg-white dark:bg-[#1A1919] text-[#030A1B] dark:text-white py-2 px-3 opacity-0 invisible -translate-y-7 group-hover:translate-y-0 group-hover:opacity-100 group-hover:visible transition-all delay-300"
+            className="hidden overflow-hidden lg:block absolute w-45 -left-18 -bottom-65 rounded-xl bg-white dark:bg-[#1A1919] text-[#030A1B] dark:text-white py-2 px-3 opacity-0 invisible -translate-y-7 group-hover:translate-y-0 group-hover:opacity-100 group-hover:visible transition-all delay-300"
         >    
 
             <div className="grid border-b border-gray-200 dark:border-gray-800">
