@@ -6,6 +6,7 @@ import ProfileFavorites from "./components/ProfileFavorites";
 import ProfileTicket from "./components/ProfileTicket";
 
 import { useAuth } from "../../context/AuthContext";
+import ProfileEditUser from "./components/ProfileEditUser";
 
 export default function Profile() {
     
@@ -20,7 +21,7 @@ export default function Profile() {
                     <div className="min-w-1/4 bg-white dark:bg-[#040e25] p-4">
                         <ul className="*:block *:hover:bg-gray-100 dark:*:hover:bg-gray-950 *:last:hover:bg-red-200 dark:*:last:hover:bg-red-950 *:rounded-lg *:p-2 *:hover:cursor-pointer">
                             <Link to={'/profile'}><li>Home</li></Link>
-                            <Link><li>Edit Profile</li></Link>
+                            <Link to={'/profile/editProfile'}><li>Edit Profile</li></Link>
                             <Link to={'/profile/favorite'}><li>Favorite</li></Link>
                             <Link to={'/profile/ticket'}><li>Ticket</li></Link>
                             <li className="text-red-700" onClick={logout}>Logout</li>
@@ -30,6 +31,9 @@ export default function Profile() {
                     <div className="w-full px-10">
                         {pathname === '/profile' && (
                             <ProfileHome/>
+                        )}
+                        {pathname === '/profile/editProfile' && (
+                            <ProfileEditUser/>
                         )}
                         {pathname === '/profile/favorite' && (
                             <ProfileFavorites/>

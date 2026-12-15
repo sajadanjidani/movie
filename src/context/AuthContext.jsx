@@ -1,8 +1,10 @@
 import { createContext, useContext, useState } from "react";
+import storage from "../utils/storage";
 
 import {
     toggleFavorite,
-    getUserById
+    getUserById,
+    updateUser
 } from "../services/auth/userService";
 
 import {
@@ -67,6 +69,23 @@ export function AuthProvider({ children }) {
         return result;
     }
 
+    // update profile
+    function updateProfile(userId, updatedData) {
+        const updatedUser = updateUser(userId, updatedData);
+
+        const updatedCurrentUser = {
+            id: updatedUser.id,
+            username: updatedUser.username,
+            email: updatedUser.email
+        };
+
+        setCurrentUser(updatedCurrentUser);
+
+        storage.set("currentUser", updatedCurrentUser);
+
+        return updatedCurrentUser;
+    }
+
     const isLoggedIn = Boolean(currentUser);
 
     return (
@@ -78,7 +97,8 @@ export function AuthProvider({ children }) {
                 register,
                 login,
                 logout,
-                toggleUserFavorite
+                toggleUserFavorite,
+                updateProfile
             }}
         >
             {children}
