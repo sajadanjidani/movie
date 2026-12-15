@@ -1,7 +1,14 @@
+import { IoFish } from "react-icons/io5";
+
 export default function E404 () {
     return(
-        <div className="w-full h-full">
-            <img className="w-full h-full" src="../../assets/images/bg404.webp"/>
+        <div className="flex justify-center items-center w-full h-dvh">
+            <div className="w-6/10 h-6/10 pt-10 text-center">
+                <h1 className="font-extrabold text-9xl">404</h1>
+                <IoFish className="text-orange-500 size-20 mx-auto"/>
+                <h2 className="font-extrabold text-6xl">Are you lost ?</h2>
+                <p className="py-1">THE PAGE YOU'RE LOOKING FOR DOESN'T EXIST :(</p>
+            </div>
         </div>
     )
 }

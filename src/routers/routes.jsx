@@ -6,6 +6,7 @@ import MovieDetails from "../pages/MovieDetails/MovieDetails"
 import Register from "../pages/Register/Register"
 import Login from "../pages/Login/Login"
 import Profile from "../pages/Profile/Profile"
+import E404 from "../pages/E404/E404"
 
 const routes = [
     {path : '/', element : <Home/>},
@@ -18,7 +19,7 @@ const routes = [
     {path : '/login', element : <Login/>},
     {path : '/profile', element : <Profile/>},
     {path : '/profile/:path', element : <Profile/>},
-    {path : '/*', element : <p>404 page</p>},
+    {path : '/*', element : <E404/>},
 ]
 
 export default routes
