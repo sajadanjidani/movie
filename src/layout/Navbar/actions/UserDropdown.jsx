@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { userMenuItems } from "../data/userMenuItems";
 
 
@@ -26,12 +27,14 @@ export default function UserDropdown({user , logout}) {
 
                 {
                     userMenuItems.map(item => (
-                    <li
-                        key={item.id}
-                        className="py-1 hover:cursor-pointer hover:bg-gray-100 dark:hover:bg-[#1A1919] px-2 my-1 rounded-lg"
-                    >
-                        {item.label}
-                    </li>
+                        <Link to={item.path}>
+                            <li
+                                key={item.id}
+                                className="py-1 hover:cursor-pointer hover:bg-gray-100 dark:hover:bg-[#1A1919] px-2 my-1 rounded-lg"
+                            >
+                                {item.label}
+                            </li>
+                        </Link>
                     ))
                 }
 

@@ -2,8 +2,8 @@ export const userMenuItems = [
 
     {
         id:1,
-        label:"Dashboard",
-        path:"/Dashboard"
+        label:"Profile",
+        path:"/profile"
     },
 
     {

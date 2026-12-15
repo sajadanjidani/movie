@@ -60,3 +60,27 @@ export function updateUser(userId, updatedData) {
 
     return getUserById(userId);
 }
+
+export function toggleFavorite(userId, movieId) {
+    const user = getUserById(userId);
+
+    if (!user) {
+        throw new Error("User not found");
+    }
+
+    const favorites = user.favorites || [];
+    const isFavorite = favorites.includes(movieId);
+
+    const updatedFavorites = isFavorite
+        ? favorites.filter(id => id !== movieId)
+        : [...favorites, movieId];
+
+    const updatedUser = updateUser(userId, {
+        favorites: updatedFavorites
+    });
+
+    return {
+        user: updatedUser,
+        isFavorite: !isFavorite
+    };
+}

@@ -20,7 +20,7 @@ export default function Card({id , poster}) {
         backgroundImage: `url(${poster})`,
       }}
     >
-      <CardButton />
+      <CardButton id={id}/>
     </Link>
   );
 }
