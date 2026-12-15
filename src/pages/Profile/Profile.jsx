@@ -3,10 +3,14 @@ import { CategorySliderProvider } from "../../context/CategorySliderContext"
 
 import ProfileHome from "./components/ProfileHome";
 import ProfileFavorites from "./components/ProfileFavorites";
+import ProfileTicket from "./components/ProfileTicket";
+
+import { useAuth } from "../../context/AuthContext";
 
 export default function Profile() {
-
+    
     const { pathname } = useLocation()
+    const { logout } = useAuth()
 
     return(
         <CategorySliderProvider>
@@ -18,8 +22,8 @@ export default function Profile() {
                             <Link to={'/profile'}><li>Home</li></Link>
                             <Link><li>Edit Profile</li></Link>
                             <Link to={'/profile/favorite'}><li>Favorite</li></Link>
-                            <Link><li>Ticket</li></Link>
-                            <li className="text-red-700">Logout</li>
+                            <Link to={'/profile/ticket'}><li>Ticket</li></Link>
+                            <li className="text-red-700" onClick={logout}>Logout</li>
                         </ul>
                     </div>
                     {/* page */}
@@ -29,6 +33,9 @@ export default function Profile() {
                         )}
                         {pathname === '/profile/favorite' && (
                             <ProfileFavorites/>
+                        )}
+                        {pathname === '/profile/ticket' && (
+                            <ProfileTicket/>
                         )}
 
                     </div>
