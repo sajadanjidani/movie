@@ -5,6 +5,7 @@ import AdvanceSearch from "../pages/AdvanceSearch/AdvanceSearch"
 import MovieDetails from "../pages/MovieDetails/MovieDetails"
 import Register from "../pages/Register/Register"
 import Login from "../pages/Login/Login"
+import Profile from "../pages/Profile/Profile"
 
 const routes = [
     {path : '/', element : <Home/>},
@@ -15,6 +16,7 @@ const routes = [
     {path : '/movie/:id', element : <MovieDetails/>},
     {path : '/register', element : <Register/>},
     {path : '/login', element : <Login/>},
+    {path : '/profile', element : <Profile/>},
 ]
 
 export default routes
