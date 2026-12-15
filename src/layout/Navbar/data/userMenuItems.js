@@ -8,20 +8,20 @@ export const userMenuItems = [
 
     {
         id:2,
-        label:"Favorite",
-        path:"/Favorite"
+        label:"Edit Profile",
+        path:"/profile/editProfile"
     },
 
     {
         id:3,
-        label:"Subscription",
-        path:"/Subscription"
+        label:"Favorite",
+        path:"/profile/favorite"
     },
 
     {
         id:4,
         label:"Ticket",
-        path:"/Ticket"
+        path:"/profile/ticket"
     }
 
 ];
