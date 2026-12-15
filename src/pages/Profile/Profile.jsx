@@ -13,6 +13,13 @@ export default function Profile() {
     const { pathname } = useLocation()
     const { logout } = useAuth()
 
+    const logoutHandler = () => {
+        setTimeout(() => (
+            location.href = '/'
+        ) , 1)
+        logout()
+    }
+
     return(
         <CategorySliderProvider>
             <div className="flex justify-center items-center w-full h-dvh">
@@ -24,7 +31,7 @@ export default function Profile() {
                             <Link to={'/profile/editProfile'}><li>Edit Profile</li></Link>
                             <Link to={'/profile/favorite'}><li>Favorite</li></Link>
                             <Link to={'/profile/ticket'}><li>Ticket</li></Link>
-                            <li className="text-red-700" onClick={logout}>Logout</li>
+                            <li className="text-red-700" onClick={() => logoutHandler()}>Logout</li>
                         </ul>
                     </div>
                     {/* page */}

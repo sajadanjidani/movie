@@ -1,8 +1,14 @@
 import { Link } from "react-router-dom";
 import { userMenuItems } from "../data/userMenuItems";
 
-
 export default function UserDropdown({user , logout}) {
+
+    const logoutHandler = () => {
+        setTimeout(() => (
+            location.href = '/'
+        ) , 1)
+        logout()
+    }
 
     return (
 
@@ -39,8 +45,8 @@ export default function UserDropdown({user , logout}) {
 
             </ul>
 
-            <button onClick={logout} className="block mx-auto bg-red-300 w-9/10 h-9 rounded-2xl mt-2 text-red-800 hover:cursor-pointer">
-            Logout
+            <button onClick={() => logoutHandler()} className="block mx-auto bg-red-300 w-9/10 h-9 rounded-2xl mt-2 text-red-800 hover:cursor-pointer">
+                Logout
             </button>
 
         </div>
