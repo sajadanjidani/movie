@@ -3,7 +3,6 @@ import { userMenuItems } from "../data/userMenuItems";
 
 
 export default function UserDropdown({user , logout}) {
-    console.log(user)
 
     return (
 

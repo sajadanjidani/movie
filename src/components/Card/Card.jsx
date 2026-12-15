@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import CardButton from "./CardButton";
 
-export default function Card({id , poster}) {
+export default function Card({id , type, poster}) {
   return (
     <Link
       to={`/movie/${id}`}
@@ -20,7 +20,7 @@ export default function Card({id , poster}) {
         backgroundImage: `url(${poster})`,
       }}
     >
-      <CardButton id={id}/>
+      <CardButton id={id} type={type}/>
     </Link>
   );
 }

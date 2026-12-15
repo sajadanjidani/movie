@@ -6,14 +6,16 @@ import Swal from "sweetalert2";
 
 import { useAuth } from "../../context/AuthContext";
 
-export default function CardButton({ id }) {
+export default function CardButton({ id , type }) {
     const {
         toggleUserFavorite,
         isLoggedIn,
         favorites
     } = useAuth();
 
-    const isFavorite = favorites.includes(id);
+    const isFavorite = favorites.some(
+        item => item.id === id && item.type === type
+    );
 
     const alertFunc = (title, icon = "error") => {
         Swal.mixin({
@@ -28,7 +30,7 @@ export default function CardButton({ id }) {
         });
     };
 
-    const clickHandler = (event) => {
+     const clickHandler = (event) => {
         event.preventDefault();
         event.stopPropagation();
 
@@ -38,19 +40,14 @@ export default function CardButton({ id }) {
         }
 
         try {
-            const result = toggleUserFavorite(id);
+            const result = toggleUserFavorite({ id, type });
 
-            if (result.isFavorite) {
-                alertFunc(
-                    "Movie added to favorites!",
-                    "success"
-                );
-            } else {
-                alertFunc(
-                    "Movie removed from favorites!",
-                    "error"
-                );
-            }
+            alertFunc(
+                result.isFavorite
+                    ? "Added to favorites!"
+                    : "Removed from favorites!",
+                "success"
+            );
         } catch (error) {
             alertFunc(error.message);
         }

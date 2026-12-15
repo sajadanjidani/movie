@@ -55,12 +55,12 @@ export function AuthProvider({ children }) {
     }
 
     // Toggle Favorite
-    function toggleUserFavorite(movieId) {
+    function toggleUserFavorite(media) {
         if (!currentUser) {
             throw new Error("Please login to manage your favorites");
         }
 
-        const result = toggleFavorite(currentUser.id, movieId);
+        const result = toggleFavorite(currentUser.id, media);
 
         setFavorites(result.user.favorites || []);
 

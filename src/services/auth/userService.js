@@ -61,7 +61,7 @@ export function updateUser(userId, updatedData) {
     return getUserById(userId);
 }
 
-export function toggleFavorite(userId, movieId) {
+export function toggleFavorite(userId, media) {
     const user = getUserById(userId);
 
     if (!user) {
@@ -69,11 +69,16 @@ export function toggleFavorite(userId, movieId) {
     }
 
     const favorites = user.favorites || [];
-    const isFavorite = favorites.includes(movieId);
+
+    const isFavorite = favorites.some(
+        item => item.id === media.id && item.type === media.type
+    );
 
     const updatedFavorites = isFavorite
-        ? favorites.filter(id => id !== movieId)
-        : [...favorites, movieId];
+        ? favorites.filter(
+            item => !(item.id === media.id && item.type === media.type)
+        )
+        : [...favorites, media];
 
     const updatedUser = updateUser(userId, {
         favorites: updatedFavorites

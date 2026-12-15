@@ -7,9 +7,6 @@ import { Link } from "react-router-dom";
 export default function UserButton(){
     const { currentUser, isLoggedIn, logout } = useAuth()
 
-    console.log('Current User:', currentUser)
-    console.log('Is Logged In:', isLoggedIn)
-
     return (
 
 
