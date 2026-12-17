@@ -13,10 +13,14 @@ export default function App () {
   let router = useRoutes(routes)
 
   return(
-    <>
-      <Navbar/>
-      {router}
-      <Footer />
-    </>
+        <div className="min-h-screen flex flex-col">
+            <Navbar />
+
+            <main className="flex-1">
+                {router}
+            </main>
+
+            <Footer />
+        </div>
   )
 }

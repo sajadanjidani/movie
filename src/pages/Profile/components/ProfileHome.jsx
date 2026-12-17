@@ -30,7 +30,7 @@ export default function ProfileHome () {
 
     return(
         <CategorySliderProvider>  
-            <div className="w-full h-20 py-5 flex gap-10 items-center">
+            <div className="w-full min-h-20 h-auto py-5 grid sm:flex sm:gap-10 gap-5 items-center">
                 <div className="h-full py-2 px-4 rounded-lg bg-white dark:bg-gray-900">user name : {currentUser.username}</div>
                 <div className="h-full py-2 px-4 rounded-lg bg-white dark:bg-gray-900">user email : {currentUser.email}</div>
             </div>

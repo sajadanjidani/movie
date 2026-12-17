@@ -7,13 +7,15 @@ import { Link } from "react-router-dom";
 export default function UserButton(){
     const { currentUser, isLoggedIn, logout } = useAuth()
 
+    const profileHandler = () => {
+        location.href = '/profile'
+    }
+
     return (
-
-
 
         <div>
             {isLoggedIn ? (
-                <li className="relative group">
+                <li className="relative group" onClick={() => profileHandler()}>
         
                     <FaUser
                         className="hover:cursor-pointer md:size-6 sm:size-5 size-6"

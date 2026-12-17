@@ -9,8 +9,8 @@ export default function GoldenGlobeSection() {
             <img src={GoldenGlobeText} alt='Golden Globe' className='w-140' />
             <img src={GoldenGlobeCover} alt='Golden Globe' className='w-160' />
         </div>
-        <div className='absolute z-50 flex justify-center items-end w-full h-full py-10'>
-            <a href='https://www.goldenglobes.com/' target='_blank' rel='noopener noreferrer' className='w-220 h-20 bg-black/40 rounded-full border border-white flex justify-center items-center font-bold text-2xl text-white'>
+        <div className='relative mx-auto z-50 flex justify-center items-end md:w-full w-9/10 h-full py-10'>
+            <a href='https://www.goldenglobes.com/' target='_blank' rel='noopener noreferrer' className='w-220 h-20 bg-black/40 rounded-full border border-white flex justify-center items-center font-bold md:text-2xl text-xl text-white'>
                 Watching Golden Globe 2026 Movies
             </a>
         </div>

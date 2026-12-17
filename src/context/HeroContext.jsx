@@ -11,8 +11,8 @@ export function HeroProvider({ children }) {
   const title = HeroDatas[counter].originalTitle;
   const description = HeroDatas[counter].plot;
   const rating = HeroDatas[counter].rating;
-  const watchUrl = `https://www.imdb.com/title/${HeroDatas[counter].id}`;
-  const detailsUrl = `https://www.imdb.com/title/${HeroDatas[counter].id}`;
+  const watchUrl = `/movie/${HeroDatas[counter].id}`;
+  const detailsUrl = `/movie/${HeroDatas[counter].id}`;
   const image = HeroDatas[counter].bgImage;
   const cover = HeroDatas[counter].poster;
 

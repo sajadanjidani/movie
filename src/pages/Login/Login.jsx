@@ -63,7 +63,7 @@ export default function Login() {
     };
 
     return(
-        <div className="w-full h-dvh bg-linear-30 bg-blue-300 dark:bg-blue-950 from-5% to-blue-800 pt-30">
+        <div className="w-full lg:h-dvh md:h-150 bg-linear-30 bg-blue-300 dark:bg-blue-950 from-5% to-blue-800 pt-30">
 
             <div className="w-8/10 h-7/10 rounded-4xl bg-white/20 dark:bg-[#1A1919]/30 m-auto">
 
@@ -73,7 +73,7 @@ export default function Login() {
                 >
 
                     {/* Email */}
-                    <div className="w-8/10">
+                    <div className="w-full md:w-8/10">
                         <input
                             {...register("email")}
                             className="w-full min-h-12 px-4 rounded-2xl border border-white"
@@ -87,7 +87,7 @@ export default function Login() {
                     </div>
 
                     {/* Password */}
-                    <div className="w-8/10">
+                    <div className="w-full md:w-8/10">
                         <input
                             {...register("password")}
                             className="w-full min-h-12 px-4 rounded-2xl border border-white"
@@ -101,11 +101,11 @@ export default function Login() {
                     </div>
 
                     {/* Submit */}
-                    <button className="w-9/12 max-h-12 rounded-2xl border border-white" type="submit">
+                    <button className="w-9/12 md:max-h-12 min-h-12 rounded-2xl border border-white" type="submit">
                         Login
                     </button>
 
-                    <p>Don't have an account yet ? <Link to={'/register'}>Sign up</Link></p>
+                    <p className="md:text-md text-sm">Don't have an account yet ? <Link to={'/register'}>Sign up</Link></p>
                     
                 </form>
 

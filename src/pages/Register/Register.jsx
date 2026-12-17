@@ -59,7 +59,7 @@ export default function Register() {
     };
 
     return (
-        <div className="w-full h-dvh bg-linear-30 bg-blue-300 dark:bg-blue-950 from-5% to-blue-800 pt-30">
+        <div className="w-full lg:h-dvh md:h-180 bg-linear-30 bg-blue-300 dark:bg-blue-950 from-5% to-blue-800 pt-30">
 
             <div className="w-8/10 h-9/10 rounded-4xl bg-white/20 dark:bg-[#1A1919]/30 m-auto">
 
@@ -69,7 +69,7 @@ export default function Register() {
                 >
 
                     {/* Username */}
-                    <div className="w-8/10">
+                    <div className="w-full md:w-8/10">
                         <input
                             {...register("username")}
                             className="w-full min-h-12 px-4 rounded-2xl border border-white"
@@ -83,7 +83,7 @@ export default function Register() {
                     </div>
 
                     {/* Email */}
-                    <div className="w-8/10">
+                    <div className="w-full md:w-8/10">
                         <input
                             {...register("email")}
                             className="w-full min-h-12 px-4 rounded-2xl border border-white"
@@ -97,7 +97,7 @@ export default function Register() {
                     </div>
 
                     {/* Password */}
-                    <div className="w-8/10">
+                    <div className="w-full md:w-8/10">
                         <input
                             {...register("password")}
                             className="w-full min-h-12 px-4 rounded-2xl border border-white"
@@ -111,7 +111,7 @@ export default function Register() {
                     </div>
 
                     {/* Confirm Password */}
-                    <div className="w-8/10">
+                    <div className="w-full md:w-8/10">
                         <input
                             {...register("confirmPassword")}
                             className="w-full min-h-12 px-4 rounded-2xl border border-white"
@@ -129,7 +129,7 @@ export default function Register() {
                         Register
                     </button>
 
-                    <p>Already have an account ? <Link to={'/login'}>Log in</Link></p>
+                    <p className="md:text-md text-sm">Already have an account ? <Link to={'/login'}>Log in</Link></p>
                     
                 </form>
 

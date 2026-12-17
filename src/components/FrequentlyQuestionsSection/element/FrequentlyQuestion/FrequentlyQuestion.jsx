@@ -7,7 +7,7 @@ export default function FrequentlyQuestion({ id , questionTitle , questionAnswer
     }
 
   return (
-    <li className="w-279">
+    <li className="w-9/10 lg:w-279 mx-auto">
         <div className="w-full max-h-18 px-8 border border-[#E93F9C] rounded-2xl">
             <button onClick={changeModeHandler} className="flex w-full h-17.75 justify-between items-center cursor-pointer">
                 <span className="text-lg font-bold py-4">{questionTitle}</span>

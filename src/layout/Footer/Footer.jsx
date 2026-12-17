@@ -14,9 +14,9 @@ export default function Footer() {
     ]
 
   return (
-    <div className="h-40 mt-40">
+    <div className="py-3 h-auto">
       {/* useful links */}
-        <div className="flex justify-between mx-auto w-3/5 gap-2">
+        <div className="grid justify-between mx-auto md:w-3/5 w-4/5 lg:gap-2 md:gap-8 lg:grid-cols-5 grid-cols-3 gap-4">
             {usefulLinks.map(link => (
                 <UsefulLink key={link.id} {...link}/>
             ))}
@@ -28,6 +28,7 @@ export default function Footer() {
             </div>
             <div className="flex justify-center items-center w-12 h-12 rounded-lg bg-[#030A1B] dark:bg-[#EBFAFF]">
                 <SlSocialInstagram className="size-7 text-white dark:text-black"/>
+
             </div>
         </div>
     </div>

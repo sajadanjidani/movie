@@ -96,7 +96,7 @@ function MoviesContent() {
 
       <div className="h-28"></div>
 
-      <div className="w-full h-320 mx-auto">
+      <div className="w-full min-h-auto mx-auto">
 
         <div className="w-8/10 mx-auto">
           <CategorySlider />

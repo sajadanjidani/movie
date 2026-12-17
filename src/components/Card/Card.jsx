@@ -8,7 +8,7 @@ export default function Card({id , type, poster}) {
       draggable={false}
       className="
         min-full
-        h-full
+        h-90
         rounded-2xl
         bg-cover
         bg-center

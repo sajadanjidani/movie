@@ -68,55 +68,52 @@ export default function MovieDetails() {
                         <img src={media.bgImage} className="absolute left-0 -z-50 w-full h-full"/>
                         <div className="grid grid-rows-2 w-full h-full">
                             <div className="h-full px-14 row-start-2 row-end-3">
-                                <h1 className="text-black dark:text-white text-4xl font-extrabold leading-13">{media.originalTitle}</h1>
-                                <p className="text-black dark:text-white text-2xl font-extrabold">{hours}h {remainingMinutes}m - {media.startYear}</p>
-                                {/* show rating */}
-                                <div className="flex items-center mt-2 gap-1">
-                                    <div className="flex gap-1.5 text-[#E5DB22] *:size-5">
-                                      {
-                                        [...Array(fullStars)].map((_, index) => (
-                                          <FaStar key={index} />
-                                        ))
-                                      }
-                                        
-                                      {
-                                        hasHalfStar && <FaStarHalfAlt />
-                                      }
-                            
-                                      {
-                                        [...Array(5 - fullStars - (hasHalfStar ? 1 : 0))]
-                                          .map((_, index) => (
-                                            <FaStar
-                                              key={index}
-                                              className="text-gray-400"
-                                          />                                            ))
+                                <div className="w-fit rounded-lg p-4 bg-white/40 dark:bg-black/40">
+                                    <h1 className="text-black dark:text-white text-2xl sm:text-4xl font-extrabold leading-13">{media.originalTitle}</h1>
+                                    <p className="text-black dark:text-white text-xl sm:text-2xl font-extrabold">{hours}h {remainingMinutes}m - {media.startYear}</p>
+                                    {/* show rating */}
+                                    <div className="flex items-center mt-2 gap-1">
+                                        <div className="flex gap-1.5 text-[#E5DB22] *:size-5">
+                                        {
+                                            [...Array(fullStars)].map((_, index) => (
+                                            <FaStar key={index} />
+                                            ))
                                         }
+                                            
+                                        {
+                                            hasHalfStar && <FaStarHalfAlt />
+                                        }
+                                
+                                        {
+                                            [...Array(5 - fullStars - (hasHalfStar ? 1 : 0))]
+                                            .map((_, index) => (
+                                                <FaStar
+                                                key={index}
+                                                className="text-gray-400"
+                                            />                                            ))
+                                            }
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div className="grid grid-rows-2 w-full h-full">
-                            <div className="flex justify-center items-center h-full row-start-2 row-end-3">
-                                <button className="w-60 h-10 text-xl text-white bg-blue-400 hover:cursor-pointer hover:bg-blue-600 border border-white rounded-lg">Add favorite</button>
-                            </div>
-                        </div>
                     </div>
-                    <div className="px-14 py-10">
-                        <h2 className="text-black dark:text-white text-2xl font-extrabold">about {media.originalTitle}</h2>
+                    <div className="px-4 sm:px-14 py-10">
+                        <h2 className="text-black dark:text-white text-xl sm:text-2xl font-extrabold">about {media.originalTitle}</h2>
                         <p className="py-2">{media.plot}</p>
-                        <h2 className="text-black dark:text-white text-2xl font-extrabold">Genres</h2>
+                        <h2 className="text-black dark:text-white text-xl sm:text-2xl font-extrabold">Genres</h2>
                         <ul className="px-4">
                             {media.genres.map((genre , index) => (
                                 <li className="py-1" key={index}>{genre}</li>
                             ))}
                         </ul>                        
-                        <h2 className="text-black dark:text-white text-2xl font-extrabold">Charactors</h2>
+                        <h2 className="text-black dark:text-white text-xl sm:text-2xl font-extrabold">Charactors</h2>
                         <ul className="px-4">
                             {media.actors.map(actor => (
                                 <li className="py-1" key={actor.id}>{actor.name}</li>
                             ))}
                         </ul>
-                        <h2 className="text-black dark:text-white text-2xl font-extrabold">Suggestion like "{media.originalTitle}"</h2>
+                        <h2 className="text-black dark:text-white text-xl sm:text-2xl font-extrabold">Suggestion like "{media.originalTitle}"</h2>
                         {mediaType == 'Movie' ? (
                             <CardSlider category={media.genres[0]} items={getMoviesByGenre(media.genres[0])}/>
                         ) : (
