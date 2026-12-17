@@ -1,25 +1,22 @@
-import {Link} from "react-router-dom";
-import {useTheme} from "../../../context/ThemeContext";
+import { Link } from "react-router-dom";
+import { useTheme } from "../../../context/ThemeContext";
 
+// Assets
+import darkLogo from "../../../assets/images/Logo-Dark.svg";
+import lightLogo from "../../../assets/images/Logo-Light.svg";
 
-export default function Logo(){
+export default function Logo() {
+  const { darkMode } = useTheme();
 
- const {darkMode}=useTheme();
+  const logo = darkMode ? lightLogo : darkLogo;
 
-
- const logo = darkMode
- ? "/src/assets/images/Logo-Light.svg"
- : "/src/assets/images/Logo-Dark.svg";
-
-
- return(
-   <Link to="/">
+  return (
+    <Link to="/">
       <img
         src={logo}
         alt="Logo"
         className="w-24 h-24"
       />
-   </Link>
- )
-
+    </Link>
+  );
 }

@@ -127,9 +127,9 @@ export default function AdvanceSearch() {
                 <div className="flex justify-center py-3 w-60 h-27 bg-[#0F3187] rounded-4xl absolute left-25 top-8 -z-50">
                     <h2 className="text-lg text-white">Advance Search</h2>
                 </div>
-                <div className="w-9/10 h-100 bg-[#EBFAFF] dark:bg-[#030A1B] border-2 border-[#0F3187] rounded-3xl overflow-hidden">
+                <div className="w-9/10 h-auto py-4 lg:p-0 lg:h-100 bg-[#EBFAFF] dark:bg-[#030A1B] border-2 border-[#0F3187] rounded-3xl overflow-hidden">
                     <div className="flex h-7/10 ">
-                        <div className="flex justify-center items-center h-full flex-2">             
+                        <div className="hidden lg:flex justify-center items-center h-full flex-2">             
                             <svg width="226" height="189" viewBox="0 0 226 189" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <g clip-path="url(#clip0_1357_7741)">
                                 <path d="M100.498 45.3931C105.9 49.8107 115.783 52.7829 123.649 49.7432C129.917 47.325 132.964 43.4477 135.563 37.1927C138.027 31.262 137.648 23.9803 134.9 18.9412C133.789 16.9283 131.407 13.6724 129.2 12.2404C127.088 10.8759 124.191 10.1059 121.645 9.22775C119.046 8.33612 114.822 8.06592 111.41 8.39015C109.677 8.55227 107.958 8.78193 106.55 9.38987C102.664 11.0786 98.2776 14.0777 96.1521 17.2525C95.0961 18.8331 93.1194 22.3456 92.7945 24.4531C91.9416 29.9245 92.9028 35.7607 95.1367 39.3543C96.2875 41.2051 98.9817 44.1367 100.498 45.3796V45.3931ZM100.66 28.8167C101.297 24.3721 103.883 20.5353 106.36 18.4413C106.604 18.2387 107.321 17.6713 107.863 18.4413C107.998 19.7383 106.753 20.5894 106.022 21.454C104.451 23.3318 103.084 25.2502 102.502 28.3169C102.258 29.6003 102.502 31.208 101.662 32.5049C99.7127 32.3022 100.484 29.9921 100.66 28.8167ZM112.06 40.0298C112.209 40.4486 112.385 41.3267 112.06 41.705C110.11 41.7995 108.757 40.0298 106.699 39.692C106.807 36.7334 110.706 39.611 112.06 40.0298ZM109.379 37.1792C110.219 36.4497 112.128 36.9496 111.721 38.5167C110.855 39.1651 109.122 38.6518 109.379 37.1792ZM113.238 44.2042C113.211 44.3934 113.278 44.5014 113.4 44.542C112.696 46.1361 108.689 45.1499 107.2 44.3799C105.751 43.6233 104.844 42.0697 103.842 41.5293C103.72 40.7998 104.14 40.5972 104.519 40.354C106.062 40.327 106.848 42.2048 108.215 42.8668C109.934 43.7044 111.6 42.9613 113.251 44.2042H113.238ZM105.182 27.4658C104.275 26.1418 106.279 23.0887 107.701 24.6152C107.24 25.9527 106.983 27.4793 105.182 27.4658ZM112.222 49.0542C107.308 48.73 103.531 46.6765 101.148 43.8665C101.216 43.3666 101.432 43.0424 101.811 42.8668C103.355 42.9613 104.438 44.7581 106.171 45.7173C107.619 46.5144 109.664 47.0683 111.708 47.2304C113.13 47.3385 115.269 46.5819 116.406 48.068C115.824 49.6621 113.454 49.1488 112.209 49.0677L112.222 49.0542ZM122.282 38.0033C122.133 36.0174 123.839 34.5989 124.123 32.3157C124.245 31.3701 123.92 30.4244 124.285 29.3031C124.759 28.9654 124.976 29.0059 125.626 29.141C126.479 32.1266 125.152 38.2735 122.268 38.0168L122.282 38.0033ZM123.784 45.8659C123.229 44.6636 124.461 43.826 124.962 43.0154C127.399 39.1246 129.66 33.0318 128.482 26.2769C128.726 26.2769 129.173 25.6555 129.322 26.1148C131.041 27.2496 130.648 30.9513 130.5 33.1533C130.324 35.8147 129.308 38.3275 128.157 40.6782C127.088 42.8533 126.113 46.1226 123.798 45.8659H123.784ZM134.521 26.1148C135.725 27.6144 135.076 30.3568 134.521 32.64C134.006 34.734 133.573 37.2738 132.842 38.6653C132.219 39.8541 130.621 42.1778 129.146 41.0024C129.078 39.611 130.527 39.1246 131.163 37.9898C132.639 35.3149 132.964 30.1137 133.505 26.439C133.857 26.3445 133.979 26.0202 134.507 26.1013L134.521 26.1148ZM128.983 14.5641C128.794 14.537 128.685 14.6046 128.645 14.7262C127.277 14.3074 126.424 13.3752 125.463 12.5511C126.181 10.295 129.836 12.6862 128.983 14.5641ZM125.463 13.5643C126.6 14.1588 127.832 15.6989 128.983 17.0769C130.148 18.4684 132.029 20.076 131 21.427C129.511 21.3459 128.821 19.7248 127.981 18.7521C126.912 17.4957 126.018 15.834 124.461 15.0639C123.311 14.51 121.537 14.9558 120.603 13.7265C120.725 11.9567 124.163 12.8754 125.463 13.5643ZM121.104 18.0901C121.659 17.8739 125.247 20.2651 124.962 21.7647C124.867 22.2375 124.448 22.5618 124.123 22.6023C123.338 22.6834 123.771 22.0754 122.945 21.2649C122.376 20.6974 118.924 18.9547 121.104 18.0901ZM122.282 24.2775C121.131 23.9127 119.235 24.3045 118.924 23.1022C119.357 21.0622 124.326 22.4132 122.282 24.2775ZM111.545 23.4399C116.474 21.9403 121.158 25.669 121.943 28.9654C123.446 35.2744 117.706 40.408 111.207 37.0036C109.623 36.166 107.66 34.4097 107.186 32.8156C105.927 28.6546 109.014 24.21 111.545 23.4399ZM94.7712 31.8159C95.2992 27.4252 95.8813 25.0746 97.6143 22.2781C98.4807 20.8866 98.765 19.7383 99.794 18.4278C102.326 15.199 106.929 12.7268 110.029 11.0651C112.371 11.8756 109.528 13.3347 108.526 13.9156C105.873 15.4422 102.894 17.3335 101.148 19.6032C98.3047 23.2913 96.2739 28.8843 96.4499 33.5046C96.477 34.3152 97.3841 36.5443 95.773 36.6794C94.1213 36.828 94.5952 33.2614 94.7712 31.8294V31.8159Z" fill="#0CC2FF"/>
@@ -275,28 +275,30 @@ export default function AdvanceSearch() {
                             </svg>
                         </div>
                         <form onSubmit={e => submitHandler(e)} className="h-full flex-6">
-                            <div className="h-6/10 grid grid-cols-3 grid-rows-1">
-                                <div className="flex gap-3 items-center justify-center">
+                            <div className="h-6/10 grid lg:grid-cols-3 gap-5 lg:gap-0 grid-rows-1">
+                                <div className="flex gap-1 items-center justify-center">
                                     <label>Year *</label>
-                                    <input type="text" value={startYear} onChange={e => startYearHandler(e)} placeholder="2023" className="w-50 h-9 px-4 border border-[#0F3187] rounded-2xl"/>
+                                    <input type="text" value={startYear} onChange={e => startYearHandler(e)} placeholder="2023" className="w-6/10 lg:w-50 h-9 px-4 border border-[#0F3187] rounded-2xl"/>
                                 </div>
 
-                                <div className="flex gap-1 items-center justify-center relative">
-                                    <label>Type *</label>
+                                <div className="lg:flex gap-1 items-center justify-center relative">
+                                    <div className="flex gap-1 items-center justify-center">
+                                        <label>Type *</label>
 
-                                    <div onClick={activeHandler} className="flex items-center w-50 h-9 px-4 border border-[#0F3187] rounded-2xl">
-                                        <span className="flex w-full justify-between items-center hover:cursor-pointer">{type}
-                                            <IoIosArrowDown className={`transition-transform duration-300 ease-in-out ${isActive ? "rotate-180" : "rotate-0"} `}/>
-                                        </span>
+                                        <div onClick={activeHandler} className="flex items-center w-6/10 lg:w-50 h-9 px-4 border border-[#0F3187] rounded-2xl">
+                                            <span className="flex w-full justify-between items-center hover:cursor-pointer">{type}
+                                                <IoIosArrowDown className={`transition-transform duration-300 ease-in-out ${isActive ? "rotate-180" : "rotate-0"} `}/>
+                                            </span>
+                                        </div>
                                     </div>
                                     
                                     {isActive ? (
-                                        <ul className="absolute grid gap-1 -bottom-2 ml-12 animate-[dropdown_300ms_ease-out]">
-                                            <li onClick={e => typeHandler(e)} className="flex justify-center items-center w-50 h-8 border border-[#0F3187] hover:bg-[#0F3187] hover:cursor-pointer hover:text-white dark:hover:text-black rounded-2xl">
+                                        <ul className="relative lg:absolute grid sm:flex lg:grid gap-3 lg:gap-1 -bottom-2 ml-12 animate-[dropdown_300ms_ease-out]">
+                                            <li onClick={e => typeHandler(e)} className="flex mx-auto lg:mx-0 justify-center items-center w-50 h-8 border border-[#0F3187] hover:bg-[#0F3187] hover:cursor-pointer hover:text-white dark:hover:text-black rounded-2xl">
                                                 Movie
                                             </li>
 
-                                            <li onClick={e => typeHandler(e)} className="flex justify-center items-center w-50 h-8 border border-[#0F3187] hover:bg-[#0F3187] hover:cursor-pointer hover:text-white dark:hover:text-black rounded-2xl">
+                                            <li onClick={e => typeHandler(e)} className="flex mx-auto lg:mx-0 justify-center items-center w-50 h-8 border border-[#0F3187] hover:bg-[#0F3187] hover:cursor-pointer hover:text-white dark:hover:text-black rounded-2xl">
                                                 Series
                                             </li>
                                         </ul>
@@ -305,12 +307,12 @@ export default function AdvanceSearch() {
 
                                 <div className="flex gap-3 items-center justify-center">
                                     <label>Actor</label>
-                                    <input type="text" value={actor} onChange={e => actorHandler(e)} placeholder="Tom Hardy" className="w-50 h-9 px-4 border border-[#0F3187] rounded-2xl"/>                                    
+                                    <input type="text" value={actor} onChange={e => actorHandler(e)} placeholder="Tom Hardy" className="w-6/10 lg:w-50 h-9 px-4 border border-[#0F3187] rounded-2xl"/>                                    
                                 </div>
                             </div>
-                            <div className="h-3/10 flex justify-center items-center gap-10">
-                                <input type="type" value={originalTitle} onChange={e => originalTitleHandler(e)} placeholder="Search" className="w-4/10 h-12 px-4 border border-[#0F3187] rounded-2xl"/>
-                                <input type="submit" value='Search' className="w-30 h-10 bg-[#0F3187] rounded-lg text-white hover:bg-[#0F3187]/85 hover:cursor-pointer"/>
+                            <div className="h-3/10 lg:flex justify-center items-center gap-10">
+                                <input type="type" value={originalTitle} onChange={e => originalTitleHandler(e)} placeholder="Search" className="block mx-auto mt-5 lg:m-0 w-8/10 lg:w-4/10 h-12 px-4 border border-[#0F3187] rounded-2xl"/>
+                                <input type="submit" value='Search' className="block mx-auto lg:m-0 mt-5 w-8/10 lg:w-30 h-10 bg-[#0F3187] rounded-lg text-white hover:bg-[#0F3187]/85 hover:cursor-pointer"/>
                             </div> 
                         </form>
                     </div>
