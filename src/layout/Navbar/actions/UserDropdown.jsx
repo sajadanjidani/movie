@@ -32,9 +32,8 @@ export default function UserDropdown({user , logout}) {
 
                 {
                     userMenuItems.map(item => (
-                        <Link to={item.path}>
+                        <Link to={item.path} key={item.id}>
                             <li
-                                key={item.id}
                                 className="py-1 hover:cursor-pointer hover:bg-gray-100 dark:hover:bg-[#1A1919] px-2 my-1 rounded-lg"
                             >
                                 {item.label}

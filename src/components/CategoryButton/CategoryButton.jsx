@@ -24,7 +24,7 @@ export default function CategoryButton({title,value}) {
         type="radio"
         name="category"
         checked={checked}
-        onClick={() => toggleCategory(value)}
+        onChange={() => toggleCategory(value)}
         className="sr-only"
       />
 
