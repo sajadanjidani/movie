@@ -6,8 +6,14 @@ export default function NotificationButton() {
 
     const { isLoggedIn } = useAuth();
 
+    const notificationClickHandler = () => {
+        if(isLoggedIn){
+            location.href = '/movie/profile/ticket'
+        }
+    }
+
     return (
-        <li className="relative group">
+        <li onClick={() => notificationClickHandler()} className="relative group">
 
             <FaBell
                 className="

@@ -5,11 +5,12 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useAuth } from "../../context/AuthContext";
 
 import registerSchema from "../../validations/registerSchema";
-import { Link } from "react-router-dom";
+import { Link , useNavigate } from "react-router-dom";
 
 export default function Register() {
 
     const { register: registerUser } = useAuth();
+    const navigate = useNavigate();
 
     const {
         register,
@@ -50,7 +51,7 @@ export default function Register() {
             );
 
             setTimeout(() => (
-                location.href = '/'
+                navigate("/", { replace: true })
             ) , 3000)
 
         } catch (error) {

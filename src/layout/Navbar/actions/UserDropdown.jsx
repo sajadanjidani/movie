@@ -1,14 +1,14 @@
-import { Link } from "react-router-dom";
+import { Link , useNavigate } from "react-router-dom";
 import { userMenuItems } from "../data/userMenuItems";
 
 export default function UserDropdown({user , logout}) {
 
+    const navigate = useNavigate();
+
     const logoutHandler = () => {
-        setTimeout(() => (
-            location.href = '/'
-        ) , 1)
-        logout()
-    }
+        navigate("/", { replace: true })
+        logout();
+    };
 
     return (
 
@@ -30,17 +30,16 @@ export default function UserDropdown({user , logout}) {
 
             <ul className="border-b border-gray-200 dark:border-gray-800">
 
-                {
-                    userMenuItems.map(item => (
-                        <Link to={item.path} key={item.id}>
-                            <li
-                                className="py-1 hover:cursor-pointer hover:bg-gray-100 dark:hover:bg-[#1A1919] px-2 my-1 rounded-lg"
-                            >
-                                {item.label}
-                            </li>
-                        </Link>
-                    ))
-                }
+            {userMenuItems.map(item => (
+                <li key={item.id}>
+                    <Link
+                        to={item.path}
+                        className="block py-1 hover:cursor-pointer hover:bg-gray-100 dark:hover:bg-[#1A1919] px-2 my-1 rounded-lg"
+                    >
+                        {item.label}
+                    </Link>
+                </li>
+            ))}
 
             </ul>
 

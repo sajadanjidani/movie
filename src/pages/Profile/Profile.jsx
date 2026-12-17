@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation , useNavigate } from "react-router-dom";
 import { CategorySliderProvider } from "../../context/CategorySliderContext"
 
 import ProfileHome from "./components/ProfileHome";
@@ -12,10 +12,12 @@ export default function Profile() {
     
     const { pathname } = useLocation()
     const { logout } = useAuth()
+    const navigate = useNavigate();
+
 
     const logoutHandler = () => {
         setTimeout(() => (
-            location.href = '/'
+            navigate("/", { replace: true })
         ) , 1)
         logout()
     }

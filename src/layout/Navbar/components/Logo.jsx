@@ -12,11 +12,7 @@ export default function Logo() {
 
   return (
     <Link to="/">
-      <img
-        src={logo}
-        alt="Logo"
-        className="w-24 h-24"
-      />
+      <img src={logo} alt="Logo" className="w-24 h-24" />
     </Link>
   );
 }
